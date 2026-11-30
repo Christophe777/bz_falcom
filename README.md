@@ -161,4 +161,4 @@ The format was recovered from `DS7E_WIN.EXE` by static analysis.  Key findings:
 
 ## License
 
-MIT. See `LICENSE`.
+This code is MIT, Falcom keeps its full copyright on the proprietary algorithm. See `LICENSE`.
