@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bzfalcom"
+version = "0.1.0"
+description = "Decoder for Falcom's proprietary .BZ chunked-LZ graphics format (Lord Monarch Online, DS7E_WIN.EXE, 1997)."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    { name = "Cline", email = "cline@example.com" },
+]
+license = { text = "MIT" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Archiving :: Decompression",
+]
+keywords = ["falcom", "bz", "lord monarch", "ds7e", "graphics", "decompression", "retro-gaming"]
+
+[project.optional-dependencies]
+pillow = ["Pillow>=8.0"]
+dev = ["pytest>=6.0", "Pillow>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
