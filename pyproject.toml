@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bzfalcom"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Decoder for Falcom's proprietary .BZ chunked-LZ graphics format (Lord Monarch Online, DS7E_WIN.EXE, 1997)."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -22,6 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Multimedia :: Graphics",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: System :: Archiving :: Decompression",
@@ -32,8 +33,23 @@ keywords = ["falcom", "bz", "lord monarch", "ds7e", "graphics", "decompression",
 pillow = ["Pillow>=8.0"]
 dev = ["pytest>=6.0", "Pillow>=8.0"]
 
+[project.scripts]
+bzfalcom = "bzfalcom.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "bzfalcom.__version__" }
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
